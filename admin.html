@@ -1,433 +1,165 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة تحكم Health Care</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f8fc;color:#173b63}
-header{background:linear-gradient(120deg,#164d85,#2387b9);color:white;padding:22px;text-align:center}
-header h1{margin:0 0 8px}
-.container{max-width:1100px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 18px #164d8512}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #cbdfea;border-radius:8px;font-size:15px}
-label{font-weight:bold}
-button{border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold;margin:3px}
-.primary{background:#164d85;color:white}
-.danger{background:#e53935;color:white}
-.secondary{background:#e8f4fb;color:#164d85}
-.green{background:#16865a;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.full{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;border-bottom:1px solid #e4edf3;text-align:right}
-th{background:#eaf5fc}
-img.thumb{width:55px;height:55px;object-fit:cover;border-radius:7px}
-.table-wrap{overflow-x:auto}
-.hidden{display:none!important}
-.notice{padding:12px;background:#eaf7ef;border-radius:8px;margin-bottom:12px}
-.error{color:#d52222;margin:10px 0}
-.top-actions{display:flex;gap:8px;flex-wrap:wrap}
-h2{color:#164d85}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Health Care — لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sun: #f5a524;
+      --sun-deep: #e8830c;
+      --ink: #1b2a3a;
+      --muted: #5b6b7a;
+      --line: #eadfce;
+      --cream: #fff9ef;
+      --white: #fff;
+      --danger: #d64545;
+      --ok: #1f9d5b;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; color: var(--ink); background: #f6f7f9; line-height: 1.7; }
+    .wrap { width: min(1000px, calc(100% - 32px)); margin-inline: auto; }
+    .top { background: linear-gradient(120deg, var(--sun), var(--sun-deep)); color: var(--white); padding: 22px 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .top h1 { margin: 0; font-size: 1.35rem; }
+    .top p { margin: 2px 0 0; opacity: .92; font-size: .85rem; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { border: 1px solid transparent; border-radius: 12px; padding: 10px 18px; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:disabled { cursor: not-allowed; opacity: .55; }
+    .btn.primary { background: var(--sun); color: var(--white); }
+    .btn.ghost { background: rgba(255,255,255,.15); color: var(--white); border-color: rgba(255,255,255,.5); }
+    .btn.save { background: var(--ok); color: var(--white); }
+    .btn.danger { background: #fbe9e9; color: var(--danger); border-color: #f3c9c9; padding: 6px 12px; font-weight: 700; }
+    .btn.add { background: var(--cream); color: var(--sun-deep); border-color: var(--line); }
+    main { padding: 26px 0 100px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(27,42,58,.05); }
+    .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .hint { color: var(--muted); font-size: .85rem; margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 700; font-size: .88rem; margin-bottom: 6px; }
+    input[type=text], input[type=password], input[type=number], input[type=url], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+      font: inherit; background: #fdfcf9; color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(245,165,36,.35); border-color: var(--sun); }
+    textarea { resize: vertical; min-height: 80px; }
+    .note { background: #fff7e6; border: 1px solid #ffe0a3; border-radius: 12px; padding: 12px 14px; font-size: .85rem; color: #765400; }
+    .products-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .products-toolbar .top-actions { align-items: center; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+    th { color: var(--muted); font-size: .82rem; }
+    .product-thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; background: var(--cream); }
+    .mini-actions { display: flex; gap: 6px; }
+    .empty-state { padding: 24px; text-align: center; color: var(--muted); }
+    .hidden { display: none !important; }
+    .check-row { display: flex; align-items: center; gap: 9px; margin: 5px 0 14px; font-weight: 700; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--sun-deep); }
+    #status { font-weight: 700; font-size: .9rem; }
+    #status.ok { color: var(--ok); }
+    #status.err { color: var(--danger); }
+    .sticky-bar { position: fixed; inset-inline: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); padding: 12px 0; }
+    .sticky-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 17px; }
+      .sticky-bar .wrap { align-items: stretch; flex-direction: column; }
+      .sticky-bar .btn { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-
-<div class="google-sheet-panel" dir="rtl">
-  <h3>إدارة منتجات المتجر</h3>
-  <p>افتحي جدول المنتجات لتعديل الأسماء والأسعار والصور.</p>
-
-  <a
-    href="PUT_YOUR_GOOGLE_SHEET_EDIT_LINK_HERE"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="google-sheet-button"
-  >
-    📊 فتح Google Sheets وتعديل المنتجات
-  </a>
-</div>
-
-<style>
-.google-sheet-panel {
-  background: #eaf5fc;
-  border: 1px solid #cfe4f2;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 20px 0;
-  font-family: Tahoma, Arial, sans-serif;
-}
-
-.google-sheet-panel h3 {
-  color: #12558a;
-  margin-top: 0;
-}
-
-.google-sheet-panel p {
-  color: #526b7d;
-}
-
-.google-sheet-button {
-  display: inline-block;
-  background: #1976b9;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.google-sheet-button:hover {
-  background: #12558a;
-}
-</style>
-
-<header>
-  <h1>Health Care</h1>
-  <div>لوحة التحكم وإدارة المنتجات</div>
-</header>
-
-<div class="container">
-
-  <section class="card" id="loginBox">
-    <h2>تسجيل الدخول</h2>
-    <form id="loginForm">
-      <label for="username">اسم المستخدم</label>
-      <input id="username" autocomplete="username" required>
-      <label for="password">كلمة المرور</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button class="primary" type="submit">دخول</button>
-      <p class="error" id="loginError"></p>
-    </form>
-  </section>
-
-  <main id="dashboard" class="hidden">
-    <div class="card">
-      <h2>إدارة المتجر</h2>
-      <div class="top-actions">
-        <button class="secondary" id="exportBtn">تصدير نسخة احتياطية</button>
-        <button class="secondary" id="importBtn">استيراد نسخة احتياطية</button>
-        <button class="danger" id="logoutBtn">تسجيل الخروج</button>
+  <header class="top">
+    <div class="wrap">
+      <div>
+        <h1>☀️ Health Care — لوحة التحكم</h1>
+        <p>أديري منتجات المتجر ثم احفظيها وانشريها على الموقع.</p>
       </div>
-      <input type="file" id="importFile" accept=".json" class="hidden">
-      <p id="status" class="notice">يمكنك إضافة المنتجات وتعديلها وحذفها.</p>
+      <div class="top-actions">
+        <a class="btn ghost" href="index.html" target="_blank" rel="noopener">معاينة المتجر</a>
+      </div>
     </div>
+  </header>
 
+  <main class="wrap">
     <section class="card">
-      <h2 id="formTitle">إضافة منتج جديد</h2>
+      <h2>ربط المستودع (GitHub)</h2>
+      <p class="hint">إعدادات الربط والتوكن تُحفظ على هذا الجهاز فقط، ويُستخدم التوكن للتواصل مع GitHub مباشرة.</p>
+      <div class="note">
+        أنشئي Fine-grained token بصلاحية <b>Contents: Read and write</b> لهذا المستودع فقط.
+        صفحة الأدمن ثابتة ومتاحة بالرابط؛ لا تضعي فيها بيانات سرية غير التوكن.
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="field"><label for="cfg-owner">اسم المستخدم (owner)</label><input type="text" id="cfg-owner" autocomplete="off"></div>
+        <div class="field"><label for="cfg-repo">اسم المستودع (repo)</label><input type="text" id="cfg-repo" autocomplete="off"></div>
+        <div class="field"><label for="cfg-branch">الفرع (branch)</label><input type="text" id="cfg-branch" autocomplete="off"></div>
+        <div class="field"><label for="cfg-path">مسار ملف المنتجات</label><input type="text" id="cfg-path" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="cfg-token">GitHub Token</label><input type="password" id="cfg-token" autocomplete="new-password" placeholder="github_pat_..."></div>
+      <button class="btn primary" id="connectBtn" type="button">حفظ الإعدادات وتحميل المنتجات</button>
+    </section>
+
+    <section class="card hidden" id="productsPanel">
+      <div class="products-toolbar">
+        <div>
+          <h2>منتجات المتجر</h2>
+          <p class="hint" id="productCount">حمّلي المنتجات للبدء.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn add" id="exportBtn" type="button">تصدير نسخة احتياطية</button>
+          <button class="btn add" id="importBtn" type="button">استيراد نسخة احتياطية</button>
+          <input class="hidden" type="file" id="importFile" accept=".json,application/json">
+        </div>
+      </div>
+
       <form id="productForm">
         <input type="hidden" id="productId">
         <div class="grid">
-          <div>
-            <label for="name">اسم المنتج</label>
-            <input id="name" required>
-          </div>
-          <div>
-            <label for="price">السعر بالجنيه</label>
-            <input id="price" type="number" min="0" step="0.01" required>
-          </div>
-          <div>
+          <div class="field"><label for="name">اسم المنتج</label><input id="name" type="text" required></div>
+          <div class="field"><label for="price">السعر بالجنيه (اتركيه فارغًا للسعر عند الطلب)</label><input id="price" type="number" min="0" step="0.01"></div>
+          <div class="field">
             <label for="category">القسم</label>
             <select id="category" required>
-              <option value="health">الرعاية الصحية</option>
-              <option value="science">مستلزمات الكليات العلمية</option>
-              <option value="laboratory">مستلزمات معامل التحاليل الطبية</option>
+              <option value="homecare">الرعاية الصحية</option>
+              <option value="students">الكليات العلمية</option>
+              <option value="laboratory">معامل التحاليل الطبية</option>
             </select>
           </div>
-          <div>
-            <label for="icon">رمز المنتج (اختياري)</label>
-            <input id="icon" placeholder="🔬">
-          </div>
-          <div class="full">
-            <label for="description">وصف المنتج</label>
-            <textarea id="description" rows="3"></textarea>
-          </div>
-          <div class="full">
-            <label for="image">رابط صورة المنتج</label>
-            <input id="image" type="url" placeholder="https://example.com/image.jpg">
-          </div>
+          <div class="field"><label for="minQuantity">أقل كمية للطلب</label><input id="minQuantity" type="number" min="1" max="50" step="1" value="1" required></div>
+          <div class="field"><label for="image">رابط صورة المنتج</label><input id="image" type="url" placeholder="https://example.com/image.jpg"></div>
+          <div class="field"><label for="description">وصف المنتج</label><textarea id="description" rows="2"></textarea></div>
         </div>
-        <button class="primary" type="submit" id="saveBtn">إضافة المنتج</button>
-        <button class="secondary" type="button" id="cancelBtn">إلغاء التعديل</button>
+        <label class="check-row"><input id="outOfStock" type="checkbox"> نفذت الكمية من المخزن</label>
+        <button class="btn primary" type="submit" id="saveBtn">إضافة المنتج</button>
+        <button class="btn add hidden" type="button" id="cancelBtn">إلغاء التعديل</button>
       </form>
-    </section>
 
-    <section class="card">
-      <h2>المنتجات الحالية</h2>
-      <label for="filter">عرض قسم محدد</label>
-      <select id="filter">
-        <option value="all">كل الأقسام</option>
-        <option value="health">الرعاية الصحية</option>
-        <option value="science">الكليات العلمية</option>
-        <option value="laboratory">معامل التحاليل الطبية</option>
-      </select>
-      <div class="table-wrap">
+      <div class="table-wrap" style="margin-top:24px">
         <table>
           <thead>
-            <tr>
-              <th>الصورة</th>
-              <th>المنتج</th>
-              <th>القسم</th>
-              <th>السعر</th>
-              <th>الإجراءات</th>
-            </tr>
+            <tr><th>الصورة</th><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>الإجراءات</th></tr>
           </thead>
           <tbody id="productsList"></tbody>
         </table>
       </div>
-      <p id="emptyMessage" class="hidden">لا توجد منتجات في هذا القسم.</p>
+      <p class="empty-state hidden" id="emptyMessage">لا توجد منتجات بعد.</p>
     </section>
   </main>
-</div>
 
-<script>
-"use strict";
+  <div class="sticky-bar">
+    <div class="wrap">
+      <div id="status" role="status" aria-live="polite">جاهزة للربط ✍️</div>
+      <button class="btn save" id="publishBtn" type="button" disabled>💾 حفظ ونشر المنتجات</button>
+    </div>
+  </div>
 
-const USERNAME = "admin";
-const PASSWORD = "healthcare";
-const STORAGE_KEY = "healthCareProducts";
-
-const categoryNames = {
-  health: "الرعاية الصحية",
-  science: "الكليات العلمية",
-  laboratory: "معامل التحاليل الطبية"
-};
-
-const initialProducts = {
-  health: [
-    {id:1,name:"كمادات حرارية",price:45,icon:"🧊",image:"https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80",description:"كمادات للاستخدام المنزلي",category:"health"},
-    {id:2,name:"مقياس ضغط",price:180,icon:"🩺",image:"https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=400&q=80",description:"قياس الضغط المنزلي",category:"health"}
-  ],
-  science: [
-    {id:5,name:"مجهر صغير",price:220,icon:"🔬",image:"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80",description:"للمختبرات التعليمية",category:"science"}
-  ],
-  laboratory: [
-    {id:9,name:"قمع زجاجي",price:70,icon:"🧫",image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=400&q=80",description:"أداة للمختبرات الطبية",category:"laboratory"}
-  ]
-};
-
-const $ = id => document.getElementById(id);
-
-function readProducts() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialProducts));
-      return structuredClone(initialProducts);
-    }
-
-    const data = JSON.parse(saved);
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error("Invalid product data");
-    }
-
-    for (const key of Object.keys(categoryNames)) {
-      if (!Array.isArray(data[key])) data[key] = [];
-    }
-    return data;
-  } catch (error) {
-    alert("تعذر قراءة المنتجات. احتفظي بنسخة احتياطية قبل أي تعديل.");
-    return {health:[],science:[],laboratory:[]};
-  }
-}
-
-function saveProducts(data) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    return true;
-  } catch (error) {
-    alert("تعذر حفظ البيانات في المتصفح.");
-    return false;
-  }
-}
-
-function allProducts(data) {
-  return Object.values(data).flat();
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
-
-function showStatus(message) {
-  $("status").textContent = message;
-}
-
-function renderProducts() {
-  const data = readProducts();
-  const filter = $("filter").value;
-  const products = allProducts(data).filter(product =>
-    filter === "all" || product.category === filter
-  );
-
-  $("productsList").innerHTML = products.map(product => `
-    <tr>
-      <td>${product.image ? `<img class="thumb" src="${escapeHTML(product.image)}" alt="">` : "—"}</td>
-      <td>${escapeHTML(product.name)}</td>
-      <td>${escapeHTML(categoryNames[product.category] || product.category)}</td>
-      <td>${escapeHTML(product.price)} ج.م</td>
-      <td>
-        <button class="primary" data-edit="${Number(product.id)}">تعديل</button>
-        <button class="danger" data-delete="${Number(product.id)}">حذف</button>
-      </td>
-    </tr>
-  `).join("");
-
-  $("emptyMessage").classList.toggle("hidden", products.length > 0);
-}
-
-$("loginForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  if ($("username").value.trim() === USERNAME &&
-      $("password").value === PASSWORD) {
-    $("loginBox").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("loginError").textContent = "";
-    renderProducts();
-  } else {
-    $("loginError").textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
-  }
-});
-
-$("logoutBtn").addEventListener("click", () => {
-  $("dashboard").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-  $("password").value = "";
-});
-
-function resetForm() {
-  $("productForm").reset();
-  $("productId").value = "";
-  $("formTitle").textContent = "إضافة منتج جديد";
-  $("saveBtn").textContent = "إضافة المنتج";
-}
-
-$("cancelBtn").addEventListener("click", resetForm);
-$("filter").addEventListener("change", renderProducts);
-
-$("productForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const data = readProducts();
-  const id = $("productId").value;
-  const category = $("category").value;
-  const product = {
-    id: id ? Number(id) : Date.now(),
-    name: $("name").value.trim(),
-    price: Number($("price").value),
-    category,
-    icon: $("icon").value.trim() || "📦",
-    description: $("description").value.trim(),
-    image: $("image").value.trim()
-  };
-
-  if (!product.name || !Number.isFinite(product.price) || product.price < 0) {
-    showStatus("راجعي اسم المنتج والسعر.");
-    return;
-  }
-
-  if (id) {
-    let found = false;
-    for (const key of Object.keys(categoryNames)) {
-      data[key] = data[key].filter(item => {
-        if (Number(item.id) === Number(id)) {
-          found = true;
-          return false;
-        }
-        return true;
-      });
-    }
-    if (!found) {
-      showStatus("لم يتم العثور على المنتج.");
-      return;
-    }
-  }
-
-  data[category].push(product);
-
-  if (saveProducts(data)) {
-    resetForm();
-    renderProducts();
-    showStatus(id ? "تم تحديث المنتج محليًا." : "تمت إضافة المنتج محليًا.");
-  }
-});
-
-$("productsList").addEventListener("click", event => {
-  const editButton = event.target.closest("[data-edit]");
-  const deleteButton = event.target.closest("[data-delete]");
-  if (!editButton && !deleteButton) return;
-
-  const id = Number((editButton || deleteButton).dataset[
-    editButton ? "edit" : "delete"
-  ]);
-  const data = readProducts();
-  const product = allProducts(data).find(item => Number(item.id) === id);
-  if (!product) return;
-
-  if (editButton) {
-    $("productId").value = product.id;
-    $("name").value = product.name || "";
-    $("price").value = product.price;
-    $("category").value = product.category;
-    $("icon").value = product.icon || "";
-    $("description").value = product.description || "";
-    $("image").value = product.image || "";
-    $("formTitle").textContent = "تعديل المنتج";
-    $("saveBtn").textContent = "حفظ التعديلات";
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-
-  if (deleteButton && confirm("هل تريدين حذف المنتج: " + product.name + "؟")) {
-    for (const key of Object.keys(categoryNames)) {
-      data[key] = data[key].filter(item => Number(item.id) !== id);
-    }
-    if (saveProducts(data)) {
-      renderProducts();
-      showStatus("تم حذف المنتج محليًا.");
-    }
-  }
-});
-
-$("exportBtn").addEventListener("click", () => {
-  const blob = new Blob(
-    [JSON.stringify(readProducts(), null, 2)],
-    {type:"application/json"}
-  );
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "health-care-products.json";
-  link.click();
-  URL.revokeObjectURL(url);
-});
-
-$("importBtn").addEventListener("click", () => $("importFile").click());
-
-$("importFile").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  try {
-    const data = JSON.parse(await file.text());
-    for (const key of Object.keys(categoryNames)) {
-      if (!Array.isArray(data[key])) {
-        throw new Error("Invalid category");
-      }
-    }
-    if (saveProducts(data)) {
-      renderProducts();
-      showStatus("تم استيراد المنتجات محليًا.");
-    }
-  } catch {
-    alert("الملف غير صالح أو لا يحتوي على الأقسام المطلوبة.");
-  }
-  event.target.value = "";
-});
-</script>
+  <script src="admin.js"></script>
 </body>
 </html>

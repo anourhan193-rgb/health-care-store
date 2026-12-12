@@ -1462,9 +1462,20 @@ function addToCart(productId) {
 async function loadProducts() {
   const status = document.getElementById("sheetStatus");
   try {
-    const response = await fetch(SHEET_CSV_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("تعذر تحميل المنتجات.");
-    allProducts = convertSheetToProducts(await response.text());
+    const productsResponse = await fetch("./products.json", { cache: "no-store" });
+    if (productsResponse.ok) {
+      const savedProducts = await productsResponse.json();
+      if (!Array.isArray(savedProducts)) {
+        throw new Error("ملف المنتجات المنشور غير صالح.");
+      }
+      allProducts = savedProducts;
+    } else if (productsResponse.status === 404) {
+      const sheetResponse = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+      if (!sheetResponse.ok) throw new Error("تعذر تحميل المنتجات من جدول المتجر.");
+      allProducts = convertSheetToProducts(await sheetResponse.text());
+    } else {
+      throw new Error("تعذر تحميل ملف المنتجات المنشور.");
+    }
     cart = cart.filter(item => allProducts.some(product => String(product.id) === String(item.id)));
     saveCart();
     renderCart();
